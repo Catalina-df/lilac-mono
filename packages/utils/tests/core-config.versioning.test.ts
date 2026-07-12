@@ -3,6 +3,65 @@ import { describe, expect, it } from "bun:test";
 import { parseCoreConfig, readCoreConfigVersion } from "../core-config";
 
 describe("core config versioning", () => {
+  it("defaults the v1 universal image provider", async () => {
+    // Given
+    const raw = { configVersion: 1 };
+
+    // When
+    const parsed = await parseCoreConfig(raw);
+
+    // Then
+    expect(parsed.tools.generate.image.provider).toBe("default");
+  });
+
+  it("defaults an omitted v2 image provider", async () => {
+    // Given
+    const raw = { configVersion: 2 };
+
+    // When
+    const parsed = await parseCoreConfig(raw);
+
+    // Then
+    expect(parsed.tools.generate.image.provider).toBe("default");
+  });
+
+  it("accepts the v2 openai-compatible image provider", async () => {
+    // Given
+    const raw = {
+      configVersion: 2,
+      tools: {
+        generate: {
+          image: {
+            provider: "openai-compatible",
+          },
+        },
+      },
+    };
+
+    // When
+    const parsed = await parseCoreConfig(raw);
+
+    // Then
+    expect(parsed.tools.generate.image.provider).toBe("openai-compatible");
+  });
+
+  it("rejects an unknown v2 image provider", async () => {
+    // Given
+    const raw = {
+      configVersion: 2,
+      tools: {
+        generate: {
+          image: {
+            provider: "unknown",
+          },
+        },
+      },
+    };
+
+    // When / Then
+    await expect(parseCoreConfig(raw)).rejects.toThrow();
+  });
+
   it("treats missing configVersion as v1", async () => {
     expect(readCoreConfigVersion({})).toBe(1);
 
