@@ -393,6 +393,7 @@ Key sections:
 - `surface.discord`: bot token env var name, allowlists, botName.
 - `tools.web.extract.providers`: ordered web provider list shared by `web.search` and provider-backed `web.fetch`/extract (`tavily`, `exa`, `firecrawl`).
 - `tools.web.fetch.mode`: default fetch strategy (`auto`, `fetch`, `browser`, `extract`, or `provider-only`).
+- `tools.generate.image.provider`: transport routing switch (`default` | `openai-compatible`). When set to `openai-compatible`, image generation calls route through the OpenAI-compatible provider configured via `OPENAI_COMPATIBLE_BASE_URL` and `OPENAI_COMPATIBLE_API_KEY`. Caller-facing aliases and validation remain unchanged; all aliases route together. Canonical model IDs are fixed. Selecting third-party routing has no automatic fallback. See `docs/generate-image-openai-compatible.md` for setup and usage.
 - `agent.idleTimeoutMs`: primary agent inactivity timeout; active runs have no total runtime cap.
 - `agent.subagents`: subagent enablement/depth/timeout/profile config.
   - Built-in defaults: `explore` (read/search, no workspace writes/Bash/delegation), `general` (full useful tools/plugins, workspace writes, Bash, and network, without delegation), and `self` (the same plus delegation).
